@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Engine Edge | Maintenance, Repairs & Recons</title>
+  <meta name="description" content="Engine Edge provides professional maintenance, repairs, and reconditioning for light, medium, and heavy‑duty vehicles. Call, WhatsApp, or email us for fast service." />
+  <link rel="icon" href="/favicon.svg" />
+  <style>
+    :root {
+      --bg: #0f172a;          /* charcoal */
+      --surface: #111827;     /* near-black */
+      --muted: #64748b;       /* steel */
+      --text: #e5e7eb;        /* light gray */
+      --accent: #ef4444;      /* red (can switch to blue later) */
+      --accent-strong: #dc2626;
+      --white: #ffffff;
+      --card: #0b1324;        /* dark card */
+      --radius: 16px;
+      --shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; color: var(--text); background: linear-gradient(180deg, #0b1224 0%, #0f172a 60%, #0f172a 100%); }
+    .container { max-width: 1120px; margin-inline: auto; padding: 0 20px; }
+    /* Header */
+    header { position: sticky; top: 0; z-index: 50; background: rgba(15,23,42,0.8); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(100,116,139,.15); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--white); letter-spacing: .3px; text-decoration: none; }
+    .logo img { height: 34px; width: auto; display: block; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; }
+    nav a { color: var(--text); text-decoration: none; font-weight: 600; opacity: .9; }
+    nav a:hover { color: var(--white); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 10px 16px; text-decoration: none; font-weight: 700; }
+    .btn-primary { background: var(--accent); color: var(--white); box-shadow: 0 8px 20px rgba(239,68,68,.35); }
+    .btn-primary:hover { background: var(--accent-strong); }
+    .btn-ghost { color: var(--white); border: 1px solid rgba(229,231,235,.2); }
+    /* Hero */
+    .hero { padding: 72px 0 40px; }
+    .hero-inner { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: center; }
+    .eyebrow { color: var(--accent); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+    h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.05; margin: 8px 0 12px; color: var(--white); }
+    .sub { font-size: clamp(16px, 2.2vw, 20px); color: #cbd5e1; max-width: 56ch; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .hero-media { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid rgba(100,116,139,.2); }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (min-width: 900px) { .hero-inner { grid-template-columns: 1.05fr .95fr; gap: 40px; } }
+    /* Section */
+    section { padding: 64px 0; }
+    .section-title { font-size: clamp(24px, 3.6vw, 36px); margin: 0 0 10px; color: var(--white); }
+    .section-sub { color: #cbd5e1; margin-bottom: 28px; }
+    /* Services */
+    .grid { display: grid; gap: 16px; }
+    .grid-3 { grid-template-columns: 1fr; }
+    @media (min-width: 720px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    .card { background: var(--card); border: 1px solid rgba(100,116,139,.2); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .card h3 { margin: 0 0 6px; font-size: 20px; color: var(--white); }
+    .card p { margin: 0 0 10px; color: #cbd5e1; }
+    .badge { display: inline-block; background: rgba(239,68,68,.12); color: var(--accent); padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 12px; }
+    /* About */
+    .about { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 900px) { .about { grid-template-columns: 1fr 1fr; align-items: center; } }
+    .about img { width: 100%; border-radius: var(--radius); border: 1px solid rgba(100,116,139,.2); box-shadow: var(--shadow); }
+    ul.checks { list-style: none; padding: 0; margin: 12px 0 0; }
+    ul.checks li { margin: 6px 0; }
+    ul.checks li::before { content: "✔"; color: #22c55e; margin-right: 8px; }
+    /* Testimonials */
+    .stars { color: #fbbf24; }
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 900px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+    .contact-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(100,116,139,.25); border-radius: 12px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .map { border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(100,116,139,.2); box-shadow: var(--shadow); min-height: 260px; background: #0a1020; display: grid; place-items: center; color: #94a3b8; }
+    /* Footer */
+    footer { padding: 24px 0 40px; color: #94a3b8; border-top: 1px solid rgba(100,116,139,.2); margin-top: 40px; }
+    /* Floating WhatsApp */
+    .fab-whatsapp { position: fixed; right: 20px; bottom: 20px; background: #22c55e; color: #04110a; text-decoration: none; font-weight: 800; padding: 12px 16px; border-radius: 999px; box-shadow: 0 12px 22px rgba(34,197,94,.4); }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#home" aria-label="Engine Edge Home">
+        <!--  logo path -->
+        <img src="image/logo.png" alt="Engine Edge logo" />
+        <span>Engine Edge</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary" href="tel:+27658787441">Call Now</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- HERO -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">Light • Medium • Heavy Duty</div>
+          <h1 id="hero-title">Precision Mechanics. Fast Turnaround. Zero Guesswork.</h1>
+          <p class="sub">Maintenance, Repairs & Recons for all vehicles — cars, bakkies, vans, buses and trucks. Certified technicians, diagnostic-grade tools, and transparent quotes.</p>
+          <div class="hero-ctas">
+            <!--  numbers/email  -->
+            <a class="btn btn-primary" href="tel:+27658787441" aria-label="Call Engine Edge">Call Now</a>
+            <a class="btn btn-ghost" href="https://wa.me/27658787441" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+            <a class="btn btn-ghost" href="mailto:nicolecharity22@gmail.com" aria-label="Email Engine Edge">Email</a>
+          </div>
+        </div>
+        <div class="hero-media" aria-hidden="true">
+          <!-- Hero image: 1600x1000 .webp recommended -->
+          <img src="image/engine.jpg" alt="engine in workshop" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="container" aria-labelledby="services-title">
+      <h2 class="section-title" id="services-title">Services</h2>
+      <p class="section-sub">From routine maintenance to full engine reconditioning — we keep you moving.</p>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="badge">Maintenance</span>
+          <h3>Scheduled Maintenance</h3>
+          <p>Oil & filter, brakes, fluids, belts, tyres & alignment.</p>
+          <p><strong>All makes</strong>: passenger cars, vans & SUVs.</p>
+        </article>
+        <article class="card">
+          <span class="badge">Repairs</span>
+          <h3>Diagnostics & Repairs</h3>
+          <p>Engine, transmission, suspension, cooling, electrical.</p>
+          <p>Computer diagnostics for fast, accurate fixes.</p>
+        </article>
+        <article class="card">
+          <span class="badge">Recons</span>
+          <h3>Engine & Component Recons</h3>
+          <p>Rebuilds and reconditioning for petrol & diesel.</p>
+          <p>Warranty-backed workmanship.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container" aria-labelledby="about-title">
+      <div class="about">
+        <div>
+          <h2 class="section-title" id="about-title">About Engine Edge</h2>
+          <p class="section-sub">Trusted by motorists and fleets for quality, speed, and straight talk.</p>
+          <ul class="checks">
+            <li>Certified technicians, OEM-grade parts</li>
+            <li>Transparent quotes, no surprise costs</li>
+            <li>Same‑day service on common jobs</li>
+            <li>Fleet-friendly pricing & scheduling</li>
+          </ul>
+        </div>
+        <img src="image/engin.jpg" alt="Our workshop with lifts, tools, and technicians at work" />
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section aria-labelledby="testimonials-title" class="container">
+      <h2 class="section-title" id="testimonials-title">What Customers Say</h2>
+      <div class="grid grid-3">
+        <blockquote class="card">
+          <div class="stars">★★★★★</div>
+          <p>“Fast, honest, and my bakkie feels brand new.”</p>
+          <cite>— S. Mokoena</cite>
+        </blockquote>
+        <blockquote class="card">
+          <div class="stars">★★★★★</div>
+          <p>“Diagnosed the issue in minutes and fixed it same day.”</p>
+          <cite>— L. Naidoo</cite>
+        </blockquote>
+        <blockquote class="card">
+          <div class="stars">★★★★★</div>
+          <p>“Reliable partner for our small fleet. Highly recommended.”</p>
+          <cite>— R. Dlamini</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">Contact & Hours</h2>
+      <div class="contact-grid">
+        <div class="card">
+          <div class="contact-item"><strong>Phone:</strong> <a href="tel:+27658787441">+27658787441</a></div>
+          <div class="contact-item"><strong>WhatsApp:</strong> <a href="https://wa.me/27658787441" target="_blank" rel="noopener">Chat now</a></div>
+          <div class="contact-item"><strong>Email:</strong> <a href="mailto:nicolecharity22@gmail.com">nicolecharity22@gmail.com</a></div>
+          <div class="contact-item"><strong>Hours:</strong> Mon–Fri 08:00–17:00, Sat 08:00–13:00</div>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="tel:+27658787441">Call Now</a>
+            <a class="btn btn-ghost" href="https://wa.me/27658787441">WhatsApp</a>
+            <a class="btn btn-ghost" href="mailto:nicolecharity22@gmail.com">Email</a>
+          </div>
+        </div>
+        <div class="map">
+          <!-- Replace with an embedded Google Map or a static map image -->
+          <div><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3596.405871644962!2d27.2613068!3d-25.657837099999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ebe0b313709ebe5%3A0x64f91881eb6f97b7!2sEngine%20Edge!5e0!3m2!1sen!2sza!4v1756075114838!5m2!1sen!2sza" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <small>© <span id="year"></span> Engine Edge. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button (Mobile-friendly) -->
+  <a class="fab-whatsapp" href="https://wa.me/27658787441" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+
+  <script>
+    // Simple JS: current year + optional header shadow on scroll
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
